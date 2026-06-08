@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Content Curator{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ stats.total_feeds }}</h3>
+        <p>Feeds</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.total_entries }}</h3>
+        <p>Entries</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.unread_entries }}</h3>
+        <p>Unread</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.total_short_links }}</h3>
+        <p>Short Links</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.total_clicks }}</h3>
+        <p>Total Clicks</p>
+    </div>
+</div>
+
+<section class="section">
+    <h2>Feeds</h2>
+    <form action="/feeds/add" method="post" class="add-feed-form">
+        <input type="url" name="url" placeholder="Enter feed or site URL..." required>
+        <button type="submit">Add Feed</button>
+    </form>
+    {% if feeds %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Unread</th>
+                <th>Last Fetched</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feed in feeds %}
+            <tr>
+                <td><a href="{{ feed.site_url or feed.url }}" target="_blank">{{ feed.title or feed.url }}</a></td>
+                <td class="unread-badge">{{ feed.unread_count }}</td>
+                <td class="dim">{{ feed.last_fetched | datetime_fmt }}</td>
+                <td>
+                    <form action="/feeds/{{ feed.id }}/refresh" method="post" style="display:inline">
+                        <button type="submit" class="btn-sm">Refresh</button>
+                    </form>
+                    <form action="/feeds/{{ feed.id }}/delete" method="post" style="display:inline">
+                        <button type="submit" class="btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="dim">No feeds yet. Add one above!</p>
+    {% endif %}
+</section>
+
+<section class="section">
+    <h2>Recent Entries</h2>
+    {% if recent_entries %}
+    <div class="entries-list">
+        {% for entry in recent_entries %}
+        <div class="entry-card {{ 'unread' if not entry.is_read }}">
+            <h3><a href="/entries/{{ entry.id }}">{{ entry.title or '(untitled)' }}</a></h3>
+            <p class="dim">{{ entry.summary[:200] if entry.summary else '' }}</p>
+            <span class="dim">{{ entry.published or '' }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="dim">No entries yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

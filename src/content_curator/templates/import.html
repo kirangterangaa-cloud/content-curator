@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Import OPML — Content Curator{% endblock %}
+{% block content %}
+<h1>Import OPML</h1>
+<p>Upload an OPML file to bulk-import RSS/Atom feeds.</p>
+
+<form action="/import" method="post" enctype="multipart/form-data" class="import-form">
+    <input type="file" name="file" accept=".opml,.xml" required>
+    <button type="submit">Import</button>
+</form>
+{% endblock %}

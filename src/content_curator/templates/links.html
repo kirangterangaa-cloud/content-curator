@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Short Links — Content Curator{% endblock %}
+{% block content %}
+<h1>Short Links</h1>
+
+{% if links %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Original URL</th>
+            <th>Clicks</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for link in links %}
+        <tr>
+            <td><code>{{ link.code }}</code> <a href="/s/{{ link.code }}" target="_blank" class="dim">↗</a></td>
+            <td class="url-cell dim">{{ link.original_url }}</td>
+            <td>{{ link.clicks }}</td>
+            <td class="dim">{{ link.created_at | datetime_fmt }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="dim">No short links yet. Short links are generated automatically when entries are added.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error {{ status_code }} — Content Curator{% endblock %}
+{% block content %}
+<div class="error-page">
+    <h1>{{ status_code }}</h1>
+    <p>{{ detail }}</p>
+    <a href="/">Back to Dashboard</a>
+</div>
+{% endblock %}

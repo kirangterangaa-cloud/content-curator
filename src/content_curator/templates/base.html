@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Content Curator{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="/">📡 Content Curator</a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/feeds">Feeds</a>
+            <a href="/entries">Entries</a>
+            <a href="/links">Short Links</a>
+            <a href="/import">Import</a>
+            <a href="/export">Export</a>
+        </div>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <p>Content Curator &mdash; RSS Aggregator + URL Shortener</p>
+    </footer>
+</body>
+</html>

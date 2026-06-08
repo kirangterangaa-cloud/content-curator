@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Feeds — Content Curator{% endblock %}
+{% block content %}
+<h1>Feeds</h1>
+
+<form action="/feeds/add" method="post" class="add-feed-form">
+    <input type="url" name="url" placeholder="Enter feed or site URL..." required>
+    <button type="submit">Add Feed</button>
+</form>
+
+{% if feeds %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>URL</th>
+            <th>Unread</th>
+            <th>Last Fetched</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for feed in feeds %}
+        <tr>
+            <td class="dim">{{ feed.id }}</td>
+            <td><a href="{{ feed.site_url or feed.url }}" target="_blank">{{ feed.title or '(untitled)' }}</a></td>
+            <td class="dim url-cell">{{ feed.url }}</td>
+            <td class="unread-badge">{{ feed.unread_count }}</td>
+            <td class="dim">{{ feed.last_fetched | datetime_fmt }}</td>
+            <td>
+                <form action="/feeds/{{ feed.id }}/refresh" method="post" style="display:inline">
+                    <button type="submit" class="btn-sm">Refresh</button>
+                </form>
+                <form action="/feeds/{{ feed.id }}/delete" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this feed and all its entries?')">
+                    <button type="submit" class="btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="dim">No feeds subscribed yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title or 'Entry' }} — Content Curator{% endblock %}
+{% block content %}
+<article class="entry-full">
+    <h1>{{ entry.title or '(untitled)' }}</h1>
+    <p class="entry-meta">
+        {% if entry.feed_title %}<span>{{ entry.feed_title }}</span>{% endif %}
+        {% if entry.published %}<span class="dim"> &middot; {{ entry.published | datetime_fmt }}</span>{% endif %}
+        {% if entry.author %}<span class="dim"> &middot; {{ entry.author }}</span>{% endif %}
+    </p>
+    {% if entry.url %}
+    <p><a href="{{ entry.url }}" target="_blank" class="external-link">Open original &rarr;</a></p>
+    {% endif %}
+    <div class="entry-content">
+        {% if entry.content %}
+            {{ entry.content | safe }}
+        {% elif entry.summary %}
+            <p>{{ entry.summary }}</p>
+        {% else %}
+            <p class="dim">No content available.</p>
+        {% endif %}
+    </div>
+    <div class="entry-actions">
+        <a href="/entries" class="btn-sm">&larr; Back to entries</a>
+    </div>
+</article>
+{% endblock %}

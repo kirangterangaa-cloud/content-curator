@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Entries — Content Curator{% endblock %}
+{% block content %}
+<h1>Entries</h1>
+
+<div class="filters">
+    <form method="get" action="/entries" class="filter-form">
+        <select name="feed_id">
+            <option value="">All Feeds</option>
+            {% for feed in feeds %}
+            <option value="{{ feed.id }}" {{ 'selected' if feed_id == feed.id }}>{{ feed.title or feed.url }}</option>
+            {% endfor %}
+        </select>
+        <label>
+            <input type="checkbox" name="unread_only" value="true" {{ 'checked' if unread_only }}>
+            Unread only
+        </label>
+        <button type="submit">Filter</button>
+    </form>
+    <form action="/entries/read-all" method="post" style="display:inline">
+        <input type="hidden" name="feed_id" value="{{ feed_id or '' }}">
+        <button type="submit" class="btn-sm">Mark All Read</button>
+    </form>
+</div>
+
+{% if entries %}
+<div class="entries-list">
+    {% for entry in entries %}
+    <div class="entry-card {{ 'unread' if not entry.is_read }}">
+        <h3>
+            <a href="/entries/{{ entry.id }}">{{ entry.title or '(untitled)' }}</a>
+            {% if not entry.is_read %}<span class="badge-new">NEW</span>{% endif %}
+        </h3>
+        <p class="entry-meta">
+            <span class="dim">{{ entry.feed_title }}</span>
+            {% if entry.published %}
+            <span class="dim"> &middot; {{ entry.published | datetime_fmt }}</span>
+            {% endif %}
+            {% if entry.author %}
+            <span class="dim"> &middot; {{ entry.author }}</span>
+            {% endif %}
+        </p>
+        <p class="dim">{{ entry.summary[:300] if entry.summary else '' }}</p>
+        {% if entry.short_url %}
+        <p class="dim">Short link: <code>{{ entry.short_url }}</code></p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="/entries?page={{ page - 1 }}&per_page={{ per_page }}{% if feed_id %}&feed_id={{ feed_id }}{% endif %}{% if unread_only %}&unread_only=true{% endif %}">&laquo; Previous</a>
+    {% endif %}
+    <span class="dim">Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}
+    <a href="/entries?page={{ page + 1 }}&per_page={{ per_page }}{% if feed_id %}&feed_id={{ feed_id }}{% endif %}{% if unread_only %}&unread_only=true{% endif %}">Next &raquo;</a>
+    {% endif %}
+</div>
+{% else %}
+<p class="dim">No entries found.</p>
+{% endif %}
+{% endblock %}

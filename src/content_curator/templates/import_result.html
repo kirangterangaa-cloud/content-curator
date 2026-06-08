@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Import Results — Content Curator{% endblock %}
+{% block content %}
+<h1>OPML Import Results</h1>
+
+<div class="result-card">
+    <p><strong>Imported:</strong> {{ imported }}</p>
+    <p><strong>Skipped:</strong> {{ skipped }}</p>
+    {% if errors %}
+    <h3>Errors</h3>
+    <ul class="error-list">
+        {% for err in errors %}
+        <li>{{ err }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+
+<a href="/" class="btn-sm">Back to Dashboard</a>
+<a href="/feeds" class="btn-sm">View Feeds</a>
+{% endblock %}
