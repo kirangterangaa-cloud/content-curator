@@ -2,10 +2,10 @@
 
 > RSS feed aggregator with automatic short-link generation. Curate your feeds, read in peace, share with short links.
 
-[![version](https://img.shields.io/badge/version-1.0.0-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/agilmuhamad000000-design/content-curator)
+[![version](https://img.shields.io/badge/version-1.0.0-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/kirangterangaa-cloud/content-curator)
 [![python](https://img.shields.io/badge/python-3.10+-8b7355?style=flat-square&labelColor=faf6f0&logo=python&logoColor=8b7355)](https://python.org)
-[![tests](https://img.shields.io/badge/tests-40%20passing-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/agilmuhamad000000-design/content-curator)
-[![license](https://img.shields.io/badge/license-MIT-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/agilmuhamad000000-design/content-curator)
+[![tests](https://img.shields.io/badge/tests-40%20passing-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/kirangterangaa-cloud/content-curator)
+[![license](https://img.shields.io/badge/license-MIT-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/kirangterangaa-cloud/content-curator)
 
 ---
 
@@ -32,7 +32,7 @@
 ## Install
 
 ```bash
-git clone https://github.com/agilmuhamad000000-design/content-curator.git
+git clone https://github.com/kirangterangaa-cloud/content-curator.git
 cd content-curator
 pip install -e .
 ```
@@ -178,5 +178,5 @@ MIT
 ---
 
 <p align="center">
-  <sub>built by <a href="https://github.com/agilmuhamad000000-design">agilmuhamad000000-design</a> · curate your feeds, own your reading</sub>
+  <sub>built by <a href="https://github.com/kirangterangaa-cloud">kirangterangaa-cloud</a> · curate your feeds, own your reading</sub>
 </p>

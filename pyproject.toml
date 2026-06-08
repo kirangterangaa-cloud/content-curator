@@ -9,7 +9,7 @@ description = "RSS feed aggregator with automatic short-link generation — cura
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
-authors = [{name = "agilmuhamad000000-design"}]
+authors = [{name = "kirangterangaa-cloud"}]
 keywords = ["rss", "feed", "aggregator", "url-shortener", "content", "curator"]
 classifiers = [
     "Development Status :: 4 - Beta",
