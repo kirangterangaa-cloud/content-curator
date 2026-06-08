@@ -6,6 +6,7 @@
 [![python](https://img.shields.io/badge/python-3.10+-8b7355?style=flat-square&labelColor=faf6f0&logo=python&logoColor=8b7355)](https://python.org)
 [![tests](https://img.shields.io/badge/tests-40%20passing-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/kirangterangaa-cloud/content-curator)
 [![license](https://img.shields.io/badge/license-MIT-8b7355?style=flat-square&labelColor=faf6f0)](https://github.com/kirangterangaa-cloud/content-curator)
+[![live](https://img.shields.io/badge/live-demo-8b7355?style=flat-square&labelColor=faf6f0)](https://kirangterangaa-cloud.github.io/content-curator/)
 
 ---
 
